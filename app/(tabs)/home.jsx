@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Image, StyleSheet, TouchableOpacity,ScrollView } from "react-native";
+import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Home() {
@@ -91,20 +91,138 @@ export default function Home() {
         <Text style={styles.riskText}>
           Risk percentage: <Text style={styles.riskLow}>Low</Text>
         </Text> 
-      </View> 
-      <View>
-        <Text
-          style = {styles.sectionTitle2}
-        >Green Stride</Text>
-        <TouchableOpacity>
-
-        </TouchableOpacity>
-        <Text>June 20</Text>
-
       </View>
+
+      {/* -------- GREEN STRIDE SECTION -------- */}
+      <View style={styles.greenStrideSection}>
+        {/* Header */}
+        <View style={styles.greenStrideHeader}>
+          <Text style={styles.greenStrideTitle}>Green Stride</Text>
+          <View style={styles.dateContainer}>
+            <Ionicons name="calendar-outline" size={18} color="#666" />
+            <Text style={styles.dateText}>June 20</Text>
+          </View>
+        </View>
+
+        {/* Stats and Visualization */}
+        <View style={styles.visualizationContainer}>
+          {/* Left side - Planted stats and circular visualization */}
+          <View style={styles.leftSection}>
+            <Text style={styles.plantedText}>
+              Planted: <Text style={styles.plantedPercent}>34%</Text>
+            </Text>
+            
+            {/* Circular tree visualization */}
+            <View style={styles.circleVisualization}>
+              {/* Render tree icons in circular pattern */}
+              {renderTreeIcons()}
+              {/* Center circle */}
+              <View style={styles.centerCircle}>
+                <View style={styles.centerDot} />
+              </View>
+            </View>
+          </View>
+
+          {/* Right side - 3D mode toggle and image */}
+          <View style={styles.rightSection}>
+            <TouchableOpacity style={styles.switchButton}>
+              <Text style={styles.switchText}>Switch to 3D mode</Text>
+              <Ionicons name="arrow-forward" size={16} color="#333" />
+            </TouchableOpacity>
+            
+            <View style={styles.threeDPreview}>
+              <Image
+                source={{ uri: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop" }}
+                style={styles.threeDImage}
+              />
+              <View style={styles.treeOverlay}>
+                <Ionicons name="leaf" size={24} color="#2d8659" />
+                <Ionicons name="leaf" size={20} color="#3ca76d" style={{ marginLeft: -8 }} />
+                <Ionicons name="leaf" size={18} color="#5bc986" style={{ marginLeft: -6 }} />
+              </View>
+            </View>
+          </View>
+        </View>
+
+        {/* Performance Section */}
+        <View style={styles.performanceSection}>
+          <Text style={styles.performanceTitle}>Your performance</Text>
+          <Text style={styles.performanceSubtitle}>
+            Your investment is susceptible to greater{"\n"}vulnerability from external influences.
+          </Text>
+
+          {/* Chart */}
+          <View style={styles.chartContainer}>
+            {/* Simple line chart representation */}
+            <View style={styles.chartLines}>
+              {/* Green line */}
+              <View style={styles.greenLine} />
+              {/* Gray line */}
+              <View style={styles.grayLine} />
+              {/* Green dot indicator */}
+              <View style={styles.greenDot} />
+              {/* Black dot indicator */}
+              <View style={styles.blackDot} />
+            </View>
+          </View>
+
+          {/* Legend */}
+          <View style={styles.legend}>
+            <View style={styles.legendItem}>
+              <Ionicons name="leaf" size={18} color="#5bc986" />
+              <Text style={styles.legendText}>Trees improvement</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <Ionicons name="cloud" size={18} color="#333" />
+              <Text style={styles.legendText}>Air improvement</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
       </ScrollView>
     </View>
   );
+}
+
+// Helper function to render tree icons in circular pattern
+function renderTreeIcons() {
+  const trees = [];
+  const radius = 70;
+  const centerX = 85;
+  const centerY = 85;
+  const totalTrees = 40;
+
+  for (let i = 0; i < totalTrees; i++) {
+    const angle = (i / totalTrees) * 2 * Math.PI;
+    const x = centerX + radius * Math.cos(angle);
+    const y = centerY + radius * Math.sin(angle);
+    
+    // Color logic: first 14 are dark, next 14 are light green, rest are gray
+    let color = "#d0d0d0"; // gray
+    if (i < 14) {
+      color = "#2d3e2d"; // dark
+    } else if (i < 28) {
+      color = "#8ad29b"; // light green
+    }
+    
+    trees.push(
+      <View
+        key={i}
+        style={[
+          styles.treeIcon,
+          {
+            left: x,
+            top: y,
+          },
+        ]}
+      >
+        <Ionicons name="caret-up" size={14} color={color} />
+      </View>
+    );
+  }
+  
+  return trees;
 }
 
 const styles = StyleSheet.create({
@@ -200,13 +318,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     color: "#222",
   },
-  sectionTitle2: {
-    fontSize: 25,
-    fontWeight: "300",
-    // marginTop: 25,
-    paddingHorizontal: 22,
-    color: "#222",
-  },
 
   /* ---------- TIMELINE SWITCH ---------- */
   periodSwitch: {
@@ -258,31 +369,215 @@ const styles = StyleSheet.create({
   },
   riskText: { fontSize: 16, color: "#444" },
   riskLow: { color: "#2da866", fontWeight: "600" },
-  allBtn: {
-    backgroundColor: "#fff",
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    elevation: 2,
-  },
-  allBtnText: { fontSize: 14, color: "#333" },
 
-  /* ---------- BOTTOM NAV ---------- */
-  bottomNav: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingVertical: 18,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
+  /* ---------- GREEN STRIDE SECTION ---------- */
+  greenStrideSection: {
     backgroundColor: "#fff",
-    elevation: 8,
+    marginHorizontal: 22,
+    marginTop: 10,
+    borderRadius: 20,
+    padding: 20,
+    elevation: 2,
+    marginBottom: 20,
   },
-  scanBtn: {
-    width: 60,
-    height: 60,
-    borderRadius: 40,
-    backgroundColor: "#000",
+  greenStrideHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  greenStrideTitle: {
+    fontSize: 26,
+    fontWeight: "300",
+    color: "#222",
+  },
+  dateContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  dateText: {
+    fontSize: 14,
+    color: "#666",
+    marginLeft: 4,
+  },
+
+  /* Visualization Container */
+  visualizationContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 30,
+  },
+  leftSection: {
+    flex: 1,
+  },
+  plantedText: {
+    fontSize: 14,
+    color: "#666",
+    marginBottom: 15,
+  },
+  plantedPercent: {
+    color: "#5bc986",
+    fontWeight: "600",
+  },
+  
+  /* Circular Visualization */
+  circleVisualization: {
+    width: 170,
+    height: 170,
+    position: "relative",
+  },
+  treeIcon: {
+    position: "absolute",
+    width: 14,
+    height: 14,
+  },
+  centerCircle: {
+    position: "absolute",
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: "#333",
+    top: 65,
+    left: 65,
     justifyContent: "center",
     alignItems: "center",
+  },
+  centerDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: "#333",
+  },
+
+  /* Right Section - 3D Mode */
+  rightSection: {
+    flex: 1,
+    marginLeft: 15,
+  },
+  switchButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "#f5f5f5",
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    marginBottom: 15,
+  },
+  switchText: {
+    fontSize: 12,
+    color: "#333",
+    fontWeight: "500",
+  },
+  threeDPreview: {
+    width: "100%",
+    height: 140,
+    borderRadius: 16,
+    overflow: "hidden",
+    position: "relative",
+  },
+  threeDImage: {
+    width: "100%",
+    height: "100%",
+    resizeMode: "cover",
+  },
+  treeOverlay: {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    marginLeft: -20,
+    marginTop: -12,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  /* Performance Section */
+  performanceSection: {
+    marginTop: 10,
+  },
+  performanceTitle: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#222",
+    marginBottom: 8,
+  },
+  performanceSubtitle: {
+    fontSize: 13,
+    color: "#666",
+    lineHeight: 20,
+    marginBottom: 20,
+  },
+
+  /* Chart */
+  chartContainer: {
+    height: 150,
+    marginBottom: 20,
+    position: "relative",
+  },
+  chartLines: {
+    flex: 1,
+    position: "relative",
+  },
+  greenLine: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 80,
+    backgroundColor: "#e8f7ee",
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
+    borderBottomRightRadius: 30,
+  },
+  grayLine: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 50,
+    backgroundColor: "#e8e8e8",
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
+    borderBottomRightRadius: 20,
+  },
+  greenDot: {
+    position: "absolute",
+    right: 20,
+    top: 30,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: "#5bc986",
+    borderWidth: 2,
+    borderColor: "#fff",
+  },
+  blackDot: {
+    position: "absolute",
+    right: 20,
+    bottom: 10,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: "#333",
+    borderWidth: 2,
+    borderColor: "#fff",
+  },
+
+  /* Legend */
+  legend: {
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    gap: 30,
+  },
+  legendItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  legendText: {
+    fontSize: 13,
+    color: "#666",
   },
 });
